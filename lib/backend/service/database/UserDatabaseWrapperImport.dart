@@ -36,7 +36,10 @@ extension UserDatabaseWrapperImport on UserDatabaseWrapper {
     for (Map<String, dynamic> counterParty in content['content']) {
       await appDatabase.executeWithMap(
         sql:
-            '''INSERT OR REPLACE INTO CounterParty (id, name, IBAN) VALUES (:id, :name, :IBAN)''',
+            '''INSERT INTO CounterParty (id, name, IBAN) VALUES (:id, :name, :IBAN)
+            ON CONFLICT(id) DO UPDATE SET
+              name = excluded.name,
+              IBAN = excluded.IBAN''',
         parameters: counterParty,
       );
     }
@@ -316,9 +319,18 @@ extension UserDatabaseWrapperImport on UserDatabaseWrapper {
   }) async {
     for (Map<String, dynamic> bondModel in content['content']) {
       await appDatabase.executeWithMap(
-        sql: '''INSERT OR REPLACE INTO BondModel (id, name,
+        sql: '''INSERT INTO BondModel (id, name,
         provider, providerType, payoutFrequency, description, duration, taxRate, interestType)
-        VALUES (:id, :name, :provider, :providerType, :payoutFrequency, :description, :duration, :taxRate, :interestType)''',
+        VALUES (:id, :name, :provider, :providerType, :payoutFrequency, :description, :duration, :taxRate, :interestType)
+        ON CONFLICT(id) DO UPDATE SET
+          name = excluded.name,
+          provider = excluded.provider,
+          providerType = excluded.providerType,
+          payoutFrequency = excluded.payoutFrequency,
+          description = excluded.description,
+          duration = excluded.duration,
+          taxRate = excluded.taxRate,
+          interestType = excluded.interestType''',
         parameters: bondModel,
       );
     }
@@ -335,11 +347,22 @@ extension UserDatabaseWrapperImport on UserDatabaseWrapper {
   }) async {
     for (Map<String, dynamic> timeDepositModel in content['content']) {
       await appDatabase.executeWithMap(
-        sql: '''INSERT OR REPLACE INTO TimeDepositModel (id, name,
+        sql: '''INSERT INTO TimeDepositModel (id, name,
         provider, providerType, payoutFrequency, description, duration, taxRate, 
         interestRate, earlyWithdrawalInterestRate, isCashable)
         VALUES (:id, :name, :provider, :providerType, :payoutFrequency, :description, :duration, :taxRate,
-        :interestRate, :earlyWithdrawalInterestRate, :isCashable)''',
+        :interestRate, :earlyWithdrawalInterestRate, :isCashable)
+        ON CONFLICT(id) DO UPDATE SET
+          name = excluded.name,
+          provider = excluded.provider,
+          providerType = excluded.providerType,
+          payoutFrequency = excluded.payoutFrequency,
+          description = excluded.description,
+          duration = excluded.duration,
+          taxRate = excluded.taxRate,
+          interestRate = excluded.interestRate,
+          earlyWithdrawalInterestRate = excluded.earlyWithdrawalInterestRate,
+          isCashable = excluded.isCashable''',
         parameters: timeDepositModel,
       );
     }
@@ -394,12 +417,33 @@ extension UserDatabaseWrapperImport on UserDatabaseWrapper {
   }) async {
     for (Map<String, dynamic> bond in content['content']) {
       await appDatabase.executeWithMap(
-        sql: '''INSERT OR REPLACE INTO Bond (id, name,
+        sql: '''INSERT INTO Bond (id, name,
         provider, providerType, instrumentUsed, initialValue, currentValue, taxRate, status, purchasePrice, interestType, minimumDenomination,
         startingDate, includeStart, timeFrequency, dayOfMonth, monthOfYear, lastDateActivity, endingDate, includeEnd, bankAccount)
         VALUES (:id, :name, :provider, :providerType, :instrumentUsed, :initialValue, :currentValue, :taxRate, :status, 
         :purchasePrice, :interestType, :minimumDenomination, :startingDate, :includeStart, :timeFrequency, :dayOfMonth,
-        :monthOfYear, :lastDateActivity, :endingDate, :includeEnd, :bankAccount)''',
+        :monthOfYear, :lastDateActivity, :endingDate, :includeEnd, :bankAccount)
+        ON CONFLICT(id) DO UPDATE SET
+          name = excluded.name,
+          provider = excluded.provider,
+          providerType = excluded.providerType,
+          instrumentUsed = excluded.instrumentUsed,
+          initialValue = excluded.initialValue,
+          currentValue = excluded.currentValue,
+          taxRate = excluded.taxRate,
+          status = excluded.status,
+          purchasePrice = excluded.purchasePrice,
+          interestType = excluded.interestType,
+          minimumDenomination = excluded.minimumDenomination,
+          startingDate = excluded.startingDate,
+          includeStart = excluded.includeStart,
+          timeFrequency = excluded.timeFrequency,
+          dayOfMonth = excluded.dayOfMonth,
+          monthOfYear = excluded.monthOfYear,
+          lastDateActivity = excluded.lastDateActivity,
+          endingDate = excluded.endingDate,
+          includeEnd = excluded.includeEnd,
+          bankAccount = excluded.bankAccount''',
         parameters: bond,
       );
     }
