@@ -55,6 +55,7 @@ Flutter 3.44.4 • channel stable • https://github.com/flutter/flutter.git
 Framework • revision ad70ec4617 (5 months ago) • 2026-06-24 11:07:06 -0700
 Engine • hash 700aebeca4c0e610f109a3979ee3e71b69d666bc (revision a10d8ac38d) (4 months ago) • 2026-06-23 23:09:55.000Z
 Tools • Dart 3.12.2 • DevTools 2.57.0
+Java Version • JDK <= 21.0 (for Android), JDK 21+ for the other platform
 ```
 <div align="center">
 Made with ❤️ and Flutter
