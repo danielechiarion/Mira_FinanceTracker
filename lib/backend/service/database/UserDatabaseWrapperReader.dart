@@ -241,8 +241,8 @@ extension UserDatabaseWrapperReader on UserDatabaseWrapper{
         arguments: [startingDate.toIso8601String(), endingDate.toIso8601String(), IncomeCategory.internal_transfer.index]
       );
       List<Map<String, dynamic>> outcomeResult = await appDatabase.query(
-        sql: 'SELECT SUM(amount) AS sum FROM Outgoing WHERE accountingDate >= ? AND accountingDate < ? AND category != ?',
-        arguments: [startingDate.toIso8601String(), endingDate.toIso8601String(), OutgoingCategory.internal_transfer.index]
+        sql: 'SELECT SUM(amount) AS sum FROM Outgoing WHERE accountingDate >= ? AND accountingDate < ? AND category != ? AND CATEGORY != ?',
+        arguments: [startingDate.toIso8601String(), endingDate.toIso8601String(), OutgoingCategory.internal_transfer.index, OutgoingCategory.financial_investment.index]
       );
 
       Map<String, dynamic> incomeSum = incomeResult.isNotEmpty ? incomeResult.first : {'sum': 0};
@@ -1000,8 +1000,9 @@ extension UserDatabaseWrapperReader on UserDatabaseWrapper{
 
   /// Function to get all the transactions (both incomes and outgoings)
   /// coming from the same bank [account]
+  /// * [showFinancialInvestments] flag to indicate if it's necessary to show also the financial investments as an outcome
   /// * [close] flag to close the database
-  Future<List<BankTransaction>> getTransactionsOfAccount(BankAccount account, {bool close = false}) async {
+  Future<List<BankTransaction>> getTransactionsOfAccount(BankAccount account, {bool showFinancialInvestments = false,bool close = false}) async {
     List<BankTransaction> transactions = []; // list for the transactions
 
     /* first search inside the incomes, than
@@ -1009,7 +1010,7 @@ extension UserDatabaseWrapperReader on UserDatabaseWrapper{
     List<Map<String, dynamic>> incomeResults = await appDatabase.query(sql: '''SELECT Income.id, reference, amount, executionDate, accountingDate, category,
           Counterparty.id AS counter_id, name AS counter_name, IBAN AS counter_IBAN
           FROM Income LEFT JOIN CounterParty ON Income.counterParty = CounterParty.id
-          WHERE bankAccount = ?''', arguments: [account.id]);
+          WHERE bankAccount = ? AND category != ?''', arguments: [account.id, IncomeCategory.internal_transfer.index]);
     for(Map<String, dynamic> singleIncome in incomeResults){
       transactions.add(Income.fromMap(singleIncome, counterParty: _getCounterPartyFromMap(singleIncome)));
     }
@@ -1017,7 +1018,7 @@ extension UserDatabaseWrapperReader on UserDatabaseWrapper{
     List<Map<String, dynamic>> outcomeResults = await appDatabase.query(sql: '''SELECT Outgoing.id, reference, amount, executionDate, accountingDate, category,
           Counterparty.id AS counter_id, name AS counter_name, IBAN AS counter_IBAN
           FROM Outgoing LEFT JOIN CounterParty ON Outgoing.counterParty = CounterParty.id
-          WHERE bankAccount = ?''', arguments: [account.id]);
+          WHERE bankAccount = ? AND category != ? AND category != ?''', arguments: [account.id, OutgoingCategory.financial_investment.index, OutgoingCategory.internal_transfer.index]);
     for(Map<String, dynamic> singleOutcome in outcomeResults){
       transactions.add(Outgoing.fromMap(singleOutcome, counterParty: _getCounterPartyFromMap(singleOutcome)));
     }
