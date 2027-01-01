@@ -25,8 +25,8 @@ class TimeDepositModel extends FinancialInstrumentModel{
   TimeDepositModel(String name, FinancialInstrumentProvider providerType, LongDuration duration, DurationType payoutFrequency, this._interestRate, 
     {int id = -1, String? description, FinancialInstitute? provider, double taxRate = 0.0, this._isCashable = true, this._earlyWithdrawalInterestRate = 0.0}): 
     super(name, providerType, duration, payoutFrequency, id: id, description: description, provider: provider, taxRate: taxRate){
-      if(_interestRate <= 0){
-        throw Exception("In a time deposit the interest rate has to be more than 0%");
+      if(_interestRate < 0){
+        throw Exception("In a time deposit the interest rate has to be >= 0%");
       }
       if(_earlyWithdrawalInterestRate < 0){
         throw Exception("In a time deposit the early withdrawal interest rate can't be less than 0%");
@@ -41,8 +41,8 @@ class TimeDepositModel extends FinancialInstrumentModel{
   /* *** SETTER METHOD *** */
   set isCashable(bool isCashable) => _isCashable = isCashable;
   set interestRate(double interestRate){
-    if(interestRate <= 0){
-      throw Exception("In a time deposit the interest rate has to be more than 0%");
+    if(interestRate < 0){
+      throw Exception("In a time deposit the interest rate has to be >= 0%");
     }
     _interestRate = interestRate;
   }

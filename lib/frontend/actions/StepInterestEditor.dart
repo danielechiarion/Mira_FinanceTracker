@@ -94,7 +94,7 @@ class _StepInterestEditorState extends State<StepInterestEditor> {
     if (result != true) return;
 
     final double? rate = double.tryParse(rateController.text);
-    if (rate == null || rate <= 0) return;
+    if (rate == null || rate < 0) return;
 
     final int position = existing?.position ?? _interests.length;
     final newInterest = StepInterest(position, duration, rate);

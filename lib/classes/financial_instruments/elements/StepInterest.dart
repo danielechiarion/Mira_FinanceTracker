@@ -20,8 +20,8 @@ class StepInterest implements Comparable<StepInterest>{
     if(_position < 0){
       throw Exception("In a step interest the position index can't be less than 0");
     }
-    if(_interestRate <= 0){
-      throw Exception("In a step interest the interest rate has to be more than 0%");
+    if(_interestRate < 0){
+      throw Exception("In a step interest the interest rate has to be >= 0%");
     }
   }
 
@@ -40,8 +40,8 @@ class StepInterest implements Comparable<StepInterest>{
   }
   set duration(LongDuration duration) => _duration;
   set interestRate(double interestRate){
-    if(interestRate <= 0){
-      throw Exception("In a step interest the interest rate has to be more than 0%");
+    if(interestRate < 0){
+      throw Exception("In a step interest the interest rate has to be >= 0%");
     }
 
     _interestRate = interestRate;

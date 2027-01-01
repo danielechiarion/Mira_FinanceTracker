@@ -109,7 +109,7 @@ class InterestAmountField extends DollarAmountField {
           return 'Campo obbligatorio';
         }
         final double? parsed = double.tryParse(value);
-        if (parsed == null || parsed <= 0) {
+        if (parsed == null || parsed < 0) {
           return 'Inserisci un valore valido';
         }
         return null;

@@ -45,8 +45,8 @@ class TimeDeposit extends FinancialInstrument implements CadenceCheck{
     super(name, providerType, initialValue, taxRate, 
     id: id, provider: provider, instrumentUsed: instrumentUsed, currentValue: currentValue, financialInstrumentStatus: status) {
       /* control the validity of some attributes */
-      if(_interestRate <= 0.0){
-        throw Exception("In a time deposit interest rate can't be 0% or less");
+      if(_interestRate < 0.0){
+        throw Exception("In a time deposit the interest rate has to be >= 0%");
       }
       if(_earlyWithdrawalInterestRate < 0.0){
         throw Exception("In a time deposit the early withdrawal interest rate can't be 0% or less");
@@ -120,8 +120,8 @@ class TimeDeposit extends FinancialInstrument implements CadenceCheck{
     super(name, providerType, initialValue, taxRate, 
     id: id, provider: provider, instrumentUsed: instrumentUsed, currentValue: currentValue, financialInstrumentStatus: status){
     /* control the validity of some attributes */
-    if(_interestRate <= 0.0){
-      throw Exception("In a time deposit interest rate can't be 0% or less");
+    if(_interestRate < 0.0){
+      throw Exception("In a time deposit the interest rate has to be >= 0%");
     }
     if(_earlyWithdrawalInterestRate < 0.0){
       throw Exception("In a time deposit the early withdrawal interest rate can't be 0% or less");
@@ -140,8 +140,8 @@ class TimeDeposit extends FinancialInstrument implements CadenceCheck{
 
   /* *** SETTER METHODS *** */
   set interestRate(double interestRate){
-    if(interestRate <= 0.0){
-      throw Exception("In a time deposit interest rate can't be 0% or less");
+    if(interestRate < 0.0){
+      throw Exception("In a time deposit the interest rate has to be >= 0%");
     }
     if(_timeInfo.operationAlreadyStarted()){
       throw Exception("Cannot change the interest rate now because some coupons have already been calculated");
